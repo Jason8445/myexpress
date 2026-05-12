@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>50嵐飲料管理面板</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="hero panel">
+      <div>
+        <p class="eyebrow">Drink Dashboard</p>
+        <h1>50嵐飲料管理面板</h1>
+        <p class="hero-copy">使用 fetch 直接連接 SQLite API，完成搜尋、新增、顯示全部、刪除與價格趨勢瀏覽。</p>
+      </div>
+      <div id="status" class="status-banner" role="status" aria-live="polite">準備就緒，請開始搜尋或新增資料。</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">搜尋</p>
+            <h2>查詢飲料資料</h2>
+          </div>
+        </div>
+
+        <form id="search-form" class="stack">
+          <label class="field">
+            <span>飲料名稱</span>
+            <input id="search-input" type="text" placeholder="例如：茉莉綠茶" autocomplete="off" />
+          </label>
+
+          <div class="button-row">
+            <button type="submit" data-mode="exact" class="button button-primary">精準搜尋</button>
+            <button type="submit" data-mode="fuzzy" class="button button-secondary">模糊搜尋</button>
+            <button type="button" id="show-all-btn" class="button button-ghost">顯示全部</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">新增</p>
+            <h2>寫入飲料資料</h2>
+          </div>
+        </div>
+
+        <form id="insert-form" class="stack">
+          <label class="field">
+            <span>年份</span>
+            <input id="insert-date" name="date" type="text" inputmode="numeric" placeholder="2026" required />
+          </label>
+          <label class="field">
+            <span>商品</span>
+            <input id="insert-product" name="product" type="text" placeholder="例如：茉莉綠茶" required />
+          </label>
+          <label class="field">
+            <span>價格</span>
+            <input id="insert-price" name="price" type="number" min="0" step="1" placeholder="35" required />
+          </label>
+
+          <div class="button-row">
+            <button type="submit" class="button button-primary">新增資料</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel card card-wide">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">結果</p>
+            <h2 id="results-title">目前列表</h2>
+          </div>
+          <p id="results-meta" class="panel-meta"></p>
+        </div>
+
+        <div id="product-pills" class="pills" aria-live="polite"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>年份</th>
+                <th>商品</th>
+                <th>價格</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel card card-wide">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">趨勢</p>
+            <h2 id="history-title">價格變化</h2>
+          </div>
+          <p id="history-meta" class="panel-meta"></p>
+        </div>
+
+        <div class="trend-shell">
+          <div id="trend-empty" class="empty-state">搜尋後可點擊「趨勢」或品項標籤查看相同商品的價格走勢。</div>
+          <svg id="trend-chart" class="trend-chart" viewBox="0 0 720 260" role="img" aria-label="價格趨勢圖"></svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>年份</th>
+                <th>商品</th>
+                <th>價格</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/javascripts/app.js"></script>
+</body>
+
+</html>
